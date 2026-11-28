@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:plattsburgh-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261127T005000Z
+DTEND:20261127T012000Z
+SUMMARY:CPKC Holiday Train – Plattsburgh
+LOCATION:2 Dock Street (Parking for Plattsburgh boat launch)\, Plattsburgh\
+ , New York
+URL:https://www.google.com/maps/dir/?api=1&destination=44.696828%2C-73.4464
+ 19
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

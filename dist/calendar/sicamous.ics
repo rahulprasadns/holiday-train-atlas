@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sicamous-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261218T001500Z
+DTEND:20261218T004500Z
+SUMMARY:CPKC Holiday Train – Sicamous
+LOCATION:Highway 1 & Silver Sand Road\, Sicamous\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.839648%2C-118.985
+ 776
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

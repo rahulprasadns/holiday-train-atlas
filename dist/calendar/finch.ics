@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:finch-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261128T194500Z
+DTEND:20261128T201500Z
+SUMMARY:CPKC Holiday Train – Finch
+LOCATION:James Street between William Street & George Street\, Finch\, Onta
+ rio
+URL:https://www.google.com/maps/dir/?api=1&destination=45.145079%2C-75.0890
+ 57
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:cochrane-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261215T220000Z
+DTEND:20261215T223000Z
+SUMMARY:CPKC Holiday Train – Cochrane
+LOCATION:360 Railway Avenue (behind Explore Canada bdlg)\, Cochrane\, Alber
+ ta
+URL:https://www.google.com/maps/dir/?api=1&destination=51.189624%2C-114.470
+ 947
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

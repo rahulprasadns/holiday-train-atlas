@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ashcroft-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261219T034500Z
+DTEND:20261219T041500Z
+SUMMARY:CPKC Holiday Train – Ashcroft
+LOCATION:Railway Avenue between 4 & 5 Street\, Ashcroft\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.721564%2C-121.280
+ 005
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

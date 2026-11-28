@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:innisfail-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261214T195500Z
+DTEND:20261214T202500Z
+SUMMARY:CPKC Holiday Train – Innisfail
+LOCATION:50 Street railway crossing\, Innisfail\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=52.027448%2C-113.953
+ 601
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

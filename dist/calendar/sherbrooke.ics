@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:sherbrooke-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261123T214500Z
+DTEND:20261123T221500Z
+SUMMARY:CPKC Holiday Train – Sherbrooke
+LOCATION:795 Rue de la Rand\, CPKC Station Parking\, Sherbrooke\, Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.396216%2C-71.8987
+ 26
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:medicine-hat-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261208T221500Z
+DTEND:20261208T224500Z
+SUMMARY:CPKC Holiday Train – Medicine Hat
+LOCATION:Queen & North Railway St. East of CPKC Station\, Medicine Hat\, Al
+ berta
+URL:https://www.google.com/maps/dir/?api=1&destination=50.035458%2C-110.666
+ 365
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

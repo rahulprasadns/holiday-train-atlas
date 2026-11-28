@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:brandon-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T010000Z
+DTEND:20261206T013000Z
+SUMMARY:CPKC Holiday Train – Brandon
+LOCATION:Rosser Ave East & West of Rosser Ave Railway Crossing\, Brandon\, 
+ Manitoba
+URL:https://www.google.com/maps/dir/?api=1&destination=49.848628%2C-99.9207
+ 12
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:savona-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261219T020500Z
+DTEND:20261219T023000Z
+SUMMARY:CPKC Holiday Train – Savona
+LOCATION:Savona Access Road & Savona Street\, Savona\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.75298%2C-120.8426
+ 6
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

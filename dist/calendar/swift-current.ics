@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:swift-current-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261208T024500Z
+DTEND:20261208T031500Z
+SUMMARY:CPKC Holiday Train – Swift Current
+LOCATION:3rd Ave & North Railway\, East of CPKC Station\, Swift Current\, S
+ askatchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.282005%2C-107.796
+ 855
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

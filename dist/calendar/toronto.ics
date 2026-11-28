@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:toronto-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261130T013000Z
+DTEND:20261130T020000Z
+SUMMARY:CPKC Holiday Train – Toronto
+LOCATION:750 Runnymede Road\, Toronto\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=43.667163%2C-79.4833
+ 72
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

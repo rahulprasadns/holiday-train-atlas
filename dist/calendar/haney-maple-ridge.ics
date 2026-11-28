@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:haney-maple-ridge-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261220T030000Z
+DTEND:20261220T033000Z
+SUMMARY:CPKC Holiday Train – Haney/Maple Ridge
+LOCATION:Across from Billy Miner Pub\, Haney/Maple Ridge\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=49.212403%2C-122.606
+ 529
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

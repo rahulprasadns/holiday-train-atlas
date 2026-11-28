@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:agassiz-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261220T004500Z
+DTEND:20261220T011500Z
+SUMMARY:CPKC Holiday Train – Agassiz
+LOCATION:Agra Center\, 6800 Pioneer Avenue\, Agassiz\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=49.239877%2C-121.771
+ 605
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

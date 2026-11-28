@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:chase-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261218T214500Z
+DTEND:20261218T221500Z
+SUMMARY:CPKC Holiday Train – Chase
+LOCATION:Shuswap Avenue & Ash Drive\, Chase\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.813379%2C-119.695
+ 189
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

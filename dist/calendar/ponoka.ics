@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ponoka-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261212T230000Z
+DTEND:20261212T233000Z
+SUMMARY:CPKC Holiday Train – Ponoka
+LOCATION:50 Street & 47 Avenue\, Ponoka\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=52.673578%2C-113.577
+ 698
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

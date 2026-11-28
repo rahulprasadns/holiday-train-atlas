@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:perth-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261129T010000Z
+DTEND:20261129T013000Z
+SUMMARY:CPKC Holiday Train – Perth
+LOCATION:Wilson Street Railway Crossing\, Perth\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=44.907027%2C-76.2606
+ 41
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:thunder-bay-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261203T014500Z
+DTEND:20261203T021500Z
+SUMMARY:CPKC Holiday Train – Thunder Bay
+LOCATION:440 Syndicate Avenue\, Thunder Bay\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=48.378043%2C-89.2474
+ 27
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

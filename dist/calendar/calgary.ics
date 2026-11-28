@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:calgary-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261212T020000Z
+DTEND:20261212T023000Z
+SUMMARY:CPKC Holiday Train – Calgary
+LOCATION:Anderson C-Train Station\, Calgary\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=50.953529%2C-114.073
+ 885
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

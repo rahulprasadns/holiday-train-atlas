@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:schreiber-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261202T200000Z
+DTEND:20261202T203000Z
+SUMMARY:CPKC Holiday Train – Schreiber
+LOCATION:North Shore Harvest Food Cupboard Building\, Schreiber\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=48.807312%2C-87.2670
+ 51
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

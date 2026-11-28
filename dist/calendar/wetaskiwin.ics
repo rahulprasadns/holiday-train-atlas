@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wetaskiwin-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261213T004500Z
+DTEND:20261213T011500Z
+SUMMARY:CPKC Holiday Train – Wetaskiwin
+LOCATION:4009 50 Street\, Wetaskiwin\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=52.961223%2C-113.376
+ 54
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

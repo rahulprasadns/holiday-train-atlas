@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:smiths-falls-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261128T233000Z
+DTEND:20261129T000000Z
+SUMMARY:CPKC Holiday Train – Smiths Falls
+LOCATION:63 Victoria Avenue\, Smiths Falls Train Station\, Smiths Falls\, O
+ ntario
+URL:https://www.google.com/maps/dir/?api=1&destination=44.90553%2C-76.01668
+ 6
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

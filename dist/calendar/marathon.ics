@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:marathon-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261202T173000Z
+DTEND:20261202T180000Z
+SUMMARY:CPKC Holiday Train – Marathon
+LOCATION:Curling Club - Stevens Avenue\, Marathon\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=48.71437%2C-86.38169
+ 2
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

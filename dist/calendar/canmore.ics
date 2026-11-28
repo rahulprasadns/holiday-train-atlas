@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:canmore-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261216T010000Z
+DTEND:20261216T013000Z
+SUMMARY:CPKC Holiday Train – Canmore
+LOCATION:Railway Pedestrian Crossing\, behind Save On Foods\, Canmore\, Alb
+ erta
+URL:https://www.google.com/maps/dir/?api=1&destination=51.092233%2C-115.353
+ 834
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:regina-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261207T013000Z
+DTEND:20261207T020000Z
+SUMMARY:CPKC Holiday Train – Regina
+LOCATION:2001 Dewdney Avenue\, Regina\, Saskatchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.454172%2C-104.612
+ 634
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nOld CPKC Intermoda
+ l yard\nCheck the official schedule before leaving.\nhttps://gis.cpkcr.com
+ /holidaytrain/
+END:VEVENT
+END:VCALENDAR

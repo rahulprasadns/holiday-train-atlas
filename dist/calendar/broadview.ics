@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:broadview-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T200000Z
+DTEND:20261206T203000Z
+SUMMARY:CPKC Holiday Train – Broadview
+LOCATION:CPKC Station on Front Street\, Broadview\, Saskatchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.379244%2C-102.578
+ 338
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

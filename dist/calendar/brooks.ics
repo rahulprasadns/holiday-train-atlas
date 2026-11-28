@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:brooks-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261209T014000Z
+DTEND:20261209T021000Z
+SUMMARY:CPKC Holiday Train – Brooks
+LOCATION:1st Ave. Rear of Civic Bldg\, Brooks\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=50.562734%2C-111.893
+ 976
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

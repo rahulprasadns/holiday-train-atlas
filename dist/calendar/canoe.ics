@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:canoe-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261218T014500Z
+DTEND:20261218T021500Z
+SUMMARY:CPKC Holiday Train – Canoe
+LOCATION:50 Street & Canoe Beach Drive\, Canoe\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.75403%2C-119.2274
+ 66
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

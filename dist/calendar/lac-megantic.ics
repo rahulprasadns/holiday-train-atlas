@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:lac-megantic-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261123T170000Z
+DTEND:20261123T173000Z
+SUMMARY:CPKC Holiday Train – Lac-Mégantic
+LOCATION:Rue Cartier between Rue Lemieux & Rue Maisonneuve\, Lac-Mégantic\
+ , Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.579633%2C-70.8920
+ 86
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

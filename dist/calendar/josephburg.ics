@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:josephburg-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261214T001500Z
+DTEND:20261214T004500Z
+SUMMARY:CPKC Holiday Train – Josephburg
+LOCATION:Moyer Recreation Centre\, 54596 Range Road 215\, Josephburg\, Albe
+ rta
+URL:https://www.google.com/maps/dir/?api=1&destination=53.712472%2C-113.069
+ 237
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nFree passes and
+  wristbands required. No drive-up viewing.\nCheck the official schedule be
+ fore leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

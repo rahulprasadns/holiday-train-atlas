@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:fort-edward-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261126T194500Z
+DTEND:20261126T201500Z
+SUMMARY:CPKC Holiday Train – Fort Edward
+LOCATION:Amtrak Station\, Fort Edward\, New York
+URL:https://www.google.com/maps/dir/?api=1&destination=43.26952%2C-73.58047
+ 7
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

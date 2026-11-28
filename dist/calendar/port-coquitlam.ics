@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:port-coquitlam-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261221T014500Z
+DTEND:20261221T021500Z
+SUMMARY:CPKC Holiday Train – Port Coquitlam
+LOCATION:Kingsway Avenue between Mary Hill Road & Wilson Ave\, Port Coquitl
+ am\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=49.262275%2C-122.775
+ 337
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

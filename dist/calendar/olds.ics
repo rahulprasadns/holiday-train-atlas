@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:olds-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261214T213000Z
+DTEND:20261214T220000Z
+SUMMARY:CPKC Holiday Train – Olds
+LOCATION:50 Street railway crossing\, Olds\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=51.791883%2C-114.104
+ 463
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

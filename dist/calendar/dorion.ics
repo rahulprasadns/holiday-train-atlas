@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:dorion-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261128T163000Z
+DTEND:20261128T170000Z
+SUMMARY:CPKC Holiday Train – Dorion
+LOCATION:3101 Blvd. De La Gare\, Vaudreuil/Dorion XO Station (gravel parkin
+ g lot)\, Dorion\, Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.398093%2C-74.0488
+ 48
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

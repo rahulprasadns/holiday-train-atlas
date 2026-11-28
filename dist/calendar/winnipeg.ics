@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:winnipeg-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261204T031500Z
+DTEND:20261204T034500Z
+SUMMARY:CPKC Holiday Train – Winnipeg
+LOCATION:Panet Road & Molson Street\, Winnipeg\, Manitoba
+URL:https://www.google.com/maps/dir/?api=1&destination=49.909393%2C-97.0649
+ 83
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

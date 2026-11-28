@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:kahnawake-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261124T220000Z
+DTEND:20261124T223000Z
+SUMMARY:CPKC Holiday Train – Kahnawake
+LOCATION:Old Malone Road\, Kahnawake\, Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.403526%2C-73.6552
+ 15
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:delson-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261124T235500Z
+DTEND:20261125T002000Z
+SUMMARY:CPKC Holiday Train – Delson
+LOCATION:1 Chemin de la Gare\, Delson\, Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.36798%2C-73.54452
+ 7
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

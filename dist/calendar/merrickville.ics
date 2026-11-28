@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:merrickville-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261128T220000Z
+DTEND:20261128T223000Z
+SUMMARY:CPKC Holiday Train – Merrickville
+LOCATION:South side of Broadway Street railroad crossing near By Street\, M
+ errickville\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=44.92127%2C-75.83852
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gleichen-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261209T034500Z
+DTEND:20261209T041500Z
+SUMMARY:CPKC Holiday Train – Gleichen
+LOCATION:3rd Ave. & Crowfoot Street\, Gleichen\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=50.865302%2C-113.056
+ 054
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

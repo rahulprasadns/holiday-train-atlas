@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:moosomin-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T180000Z
+DTEND:20261206T183000Z
+SUMMARY:CPKC Holiday Train – Moosomin
+LOCATION:North side of railway tracks at 1001 Front Street\, Moosomin\, Sas
+ katchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.146022%2C-101.664
+ 296
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

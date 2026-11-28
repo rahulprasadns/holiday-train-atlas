@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:virden-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T163000Z
+DTEND:20261206T170000Z
+SUMMARY:CPKC Holiday Train – Virden
+LOCATION:North side of tracks on 5th Ave S between Lyson Street and Ashburt
+ on Street\, Virden\, Manitoba
+URL:https://www.google.com/maps/dir/?api=1&destination=49.847985%2C-100.925
+ 736
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

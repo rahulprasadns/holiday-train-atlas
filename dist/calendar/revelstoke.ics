@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:revelstoke-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261217T013000Z
+DTEND:20261217T020000Z
+SUMMARY:CPKC Holiday Train – Revelstoke
+LOCATION:Victoria Road\, Revelstoke\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=50.998187%2C-118.192
+ 613
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

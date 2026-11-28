@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:brighton-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261129T164500Z
+DTEND:20261129T171500Z
+SUMMARY:CPKC Holiday Train – Brighton
+LOCATION:Prince Edward Street\, East of railway crossing\, Brighton\, Ontar
+ io
+URL:https://www.google.com/maps/dir/?api=1&destination=44.03619%2C-77.73429
+ 9
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

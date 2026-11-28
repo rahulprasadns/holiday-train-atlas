@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:mechanicville-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261126T000000Z
+DTEND:20261126T003000Z
+SUMMARY:CPKC Holiday Train – Mechanicville
+LOCATION:300 Park Ave\, Mechanicville\, New York
+URL:https://www.google.com/maps/dir/?api=1&destination=42.904351%2C-73.6901
+ 95
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

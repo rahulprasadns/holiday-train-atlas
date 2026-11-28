@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:rutter-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261201T001000Z
+DTEND:20261201T004000Z
+SUMMARY:CPKC Holiday Train – Rutter
+LOCATION:Rutter Train Station\, Rutter\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=46.1042%2C-80.660087
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

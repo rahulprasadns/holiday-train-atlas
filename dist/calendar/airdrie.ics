@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:airdrie-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261215T003000Z
+DTEND:20261215T010000Z
+SUMMARY:CPKC Holiday Train – Airdrie
+LOCATION:Nose Creek Park - Main Street\, Airdrie\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=51.278405%2C-114.014
+ 844
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

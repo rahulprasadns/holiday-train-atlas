@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:white-river-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261202T020000Z
+DTEND:20261202T023000Z
+SUMMARY:CPKC Holiday Train – White River
+LOCATION:102 Winnipeg Street\, White River\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=48.586695%2C-85.2808
+ 32
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

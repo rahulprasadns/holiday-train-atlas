@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:vaughan-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261130T151500Z
+DTEND:20261130T154500Z
+SUMMARY:CPKC Holiday Train – Vaughan
+LOCATION:N.W. corner of the CPKC railway crossing at Nashville Road\, near 
+ the Old Grain Elevator\, Vaughan\, Ontario
+URL:https://www.google.com/maps/dir/?api=1&destination=43.842363%2C-79.6574
+ 11
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

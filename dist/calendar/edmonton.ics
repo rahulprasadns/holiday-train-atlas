@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:edmonton-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261214T031500Z
+DTEND:20261214T034500Z
+SUMMARY:CPKC Holiday Train – Edmonton
+LOCATION:7935 Gateway Boulevard\, Edmonton\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=53.515198%2C-113.494
+ 164
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

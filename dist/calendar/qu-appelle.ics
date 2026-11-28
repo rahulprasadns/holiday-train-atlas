@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:qu-appelle-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T233000Z
+DTEND:20261207T000000Z
+SUMMARY:CPKC Holiday Train – Qu'Appelle
+LOCATION:Corner of North Pacific Avenue & Aspen Street\, West of the grain 
+ silos\, Qu'Appelle\, Saskatchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.538467%2C-103.882
+ 315
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

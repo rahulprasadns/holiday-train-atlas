@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:menands-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261125T221500Z
+DTEND:20261125T224500Z
+SUMMARY:CPKC Holiday Train – Menands
+LOCATION:Menand Rd Railway Crossing at Ganser Smith Memorial Park\, Menands
+ \, New York
+URL:https://www.google.com/maps/dir/?api=1&destination=42.69543%2C-73.72637
+ 1
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:indian-head-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261206T221500Z
+DTEND:20261206T224500Z
+SUMMARY:CPKC Holiday Train – Indian Head
+LOCATION:Railway Street & Highway 56 Railway Crossing\, Indian Head\, Saska
+ tchewan
+URL:https://www.google.com/maps/dir/?api=1&destination=50.530168%2C-103.678
+ 925
+DESCRIPTION:Performers: American Authors and Tyler Shaw\nCheck the official
+  schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

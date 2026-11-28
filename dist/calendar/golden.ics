@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:golden-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261216T201500Z
+DTEND:20261216T204500Z
+SUMMARY:CPKC Holiday Train – Golden
+LOCATION:7-11 Store\, 10 Avenue\, Golden\, British Columbia
+URL:https://www.google.com/maps/dir/?api=1&destination=51.299833%2C-116.964
+ 028
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

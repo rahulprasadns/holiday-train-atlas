@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:blackfalds-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261212T200000Z
+DTEND:20261212T203000Z
+SUMMARY:CPKC Holiday Train – Blackfalds
+LOCATION:CPKC tracks at Gregg Street between Broadway Ave & Womacks Road\, 
+ Blackfalds\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=52.382288%2C-113.794
+ 556
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:saint-mathieu-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261125T005000Z
+DTEND:20261125T011500Z
+SUMMARY:CPKC Holiday Train – Saint-Mathieu
+LOCATION:École Jacques-Barclay - 368 Rue Principale\, Saint-Mathieu\, Queb
+ ec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.313095%2C-73.5240
+ 63
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

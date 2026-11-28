@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:banff-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261216T021500Z
+DTEND:20261216T024500Z
+SUMMARY:CPKC Holiday Train – Banff
+LOCATION:CPKC Train Station on Railway Avenue\, Banff\, Alberta
+URL:https://www.google.com/maps/dir/?api=1&destination=51.181417%2C-115.576
+ 667
+DESCRIPTION:Performers: Sam Roberts Band and Owen Riegling\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR

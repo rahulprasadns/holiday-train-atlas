@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Holiday Train Atlas//2026 Canada//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:saint-constant-2026@holiday-train-atlas
+DTSTAMP:20261128T015456Z
+DTSTART:20261124T230000Z
+DTEND:20261124T233000Z
+SUMMARY:CPKC Holiday Train – Saint-Constant
+LOCATION:Rail crossing at Sainte Catherine St\, on the east side of Sainte 
+ Catherine EXO Station\, Saint-Constant\, Quebec
+URL:https://www.google.com/maps/dir/?api=1&destination=45.382146%2C-73.6003
+ 75
+DESCRIPTION:Performers: American Authors and Rafaëlle Roy\nCheck the offic
+ ial schedule before leaving.\nhttps://gis.cpkcr.com/holidaytrain/
+END:VEVENT
+END:VCALENDAR
