@@ -8,6 +8,16 @@ const at=iso=>Date.parse(iso);
 const oshawa=data.find(s=>s.id==="oshawa");
 const dorion=data.find(s=>s.id==="dorion");
 
+test("planner previews four upcoming stops and falls back to recent shows after the tour",()=>{
+  const next=model.previewStops(data,at("2026-11-28T01:30:00Z"));
+  assert.equal(next.recent,false);
+  assert.deepEqual(next.stops.map(s=>s.id),["dorion","finch","merrickville","smiths-falls"]);
+  const past=model.previewStops(data,at("2026-12-22T00:00:00Z"));
+  assert.equal(past.recent,true);
+  assert.equal(past.stops.length,4);
+  assert.equal(past.stops[0].id,"port-coquitlam");
+});
+
 test("search handles accents, punctuation and common region aliases",()=>{
   assert.equal(model.filterStops(data,{query:"lac megantic"})[0].id,"lac-megantic");
   assert.equal(model.filterStops(data,{query:"quappelle"})[0].id,"qu-appelle");

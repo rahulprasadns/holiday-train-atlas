@@ -23,10 +23,12 @@ locally. Location is not sent to an application server.
 
 Serve dist with any static web server.
 
-The atlas is laid out around the route map, with a side-by-side itinerary on
-wide screens and a persistent map, tracking, and stops navigation on phones.
-The winter banner is an original SVG illustration. Fraunces is bundled locally
-under the SIL Open Font License in dist/fonts/fraunces-OFL.txt.
+The atlas opens on the route map. Desktop keeps a compact stop finder beside
+it. On phones there are separate Map, Track train, and Stops views. The planner
+starts with four shows and can expand the full list. Tracking shows the next
+show first, with the full station board and feed status under Tracking details.
+Fraunces is bundled locally under the SIL Open Font License in
+dist/fonts/fraunces-OFL.txt.
 
 Track train is a dedicated night map with its own route palette, travel markers,
 and an interactive station board. The planner remains a separate view in the

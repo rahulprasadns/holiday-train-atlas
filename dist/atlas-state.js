@@ -53,6 +53,11 @@ const AtlasState=(()=>{
       .map((s,index)=>({s,score:rank(s,options.query),index}))
       .filter(x=>x.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.s);
   }
+  function previewStops(records,now=Date.now(),limit=4){
+    const future=records.filter(s=>upcoming(s,now));
+    return future.length?{stops:future.slice(0,limit),recent:false}:
+      {stops:records.slice(-limit).reverse(),recent:true};
+  }
   function groupStops(records,project,radius){
     const groups=[];
     for(const stop of records){
@@ -98,6 +103,6 @@ const AtlasState=(()=>{
       return true;
     }catch{return false;}
   }
-  return Object.freeze({fold,clock,eventMs,localDay,upcoming,filterStops,searchable,groupStops,nearby,distance,readSaved,writeSaved});
+  return Object.freeze({fold,clock,eventMs,localDay,upcoming,filterStops,searchable,previewStops,groupStops,nearby,distance,readSaved,writeSaved});
 })();
 if(typeof module!=="undefined")module.exports=AtlasState;
