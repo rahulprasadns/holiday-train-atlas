@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14352c">
+  <meta name="theme-color" content="#142f2f">
   <meta name="description" content="Explore the 2026 Canadian Holiday Train route and find concerts, local times and viewing locations on an interactive rail map.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script defer src="leaflet.js"></script>
   <script defer src="atlas-state.js?v=6"></script>
   <script defer src="tracker-state.js?v=6"></script>
   <script defer src="stop-actions.js?v=6"></script>
-  <script defer src="app.js?v=6"></script>
+  <script defer src="app.js?v=7"></script>
   <title>Holiday Train Atlas · Canadian Route 2026</title>
 </head>
 <body>
@@ -35,29 +35,23 @@
   </svg>
   <a class="skip-link" href="#map-tools">Skip to map</a>
   <header class="site-head shell">
-    <a class="brand" href="./"><span class="brand-mark"><svg><use href="#i-train"/></svg></span><span>Holiday Train Atlas<small>2026 CANADIAN TOUR</small></span></a>
-    <nav aria-label="Site"><a href="#sources">Sources</a><a class="nav-official" href="https://www.cpkcr.com/content/cpkc/ca/en/community/HolidayTrain.html" aria-label="Official CPKC schedule">Schedule</a></nav>
+    <a class="brand" href="./"><span class="brand-mark"><svg><use href="#i-train"/></svg></span><span>Holiday Train Atlas<small>2026 Canadian tour</small></span></a>
+    <nav aria-label="Site"><a href="#sources">Sources</a><a class="nav-official" href="https://www.cpkcr.com/content/cpkc/ca/en/community/HolidayTrain.html" aria-label="Official CPKC schedule"><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg> Schedule</a></nav>
   </header>
   <main id="atlas" class="shell">
     <section class="hero" aria-labelledby="page-title">
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 510 190" preserveAspectRatio="xMidYMid slice">
-         <defs><pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse"><path d="M27 0H0v27" fill="none" stroke="#9bc9ae" stroke-opacity=".16"/></pattern><linearGradient id="fade"><stop stop-color="#14352c"/><stop offset=".55" stop-color="#14352c" stop-opacity="0"/></linearGradient></defs>
-         <rect width="510" height="190" fill="url(#grid)"/>
-         <path d="M40 205 130 126 183 136 244 73 273 115 306 77 339 102 395 30 467 116 509 72 555 108V205Z" fill="#274a3d"/>
-         <path d="M68 202 142 145l36 7 65-70 13 36-24-5-14 28m74-6 18-45 26 32 58-82 21 36-20-9-11 21-15-7m26-41 70 92 49-48" fill="none" stroke="#8db8a2" stroke-opacity=".43"/>
-         <path d="M96 193c49-57 84-65 135-53s71 39 123 17 80-50 158-37m-412 84c49-57 84-65 135-53s71 39 123 17 80-50 158-37" fill="none" stroke="#f2b398" stroke-opacity=".63" stroke-width="2"/>
-         <path d="M250 38v14m-7-7h14m195-33v12m-6-6h12m-15 47v10m-5-5h10m-127-54v8m-4-4h8m-153 25v8m-4-4h8" stroke="#e9bd9e" stroke-opacity=".64"/>
-         <rect width="375" height="190" fill="url(#fade)"/>
-        </svg>
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> THE 2026 CANADIAN TOUR</p>
+        <h1 id="page-title">Follow the Holiday Train</h1>
+        <p class="hero-intro">Explore the rail route, follow show updates, and find your stop.</p>
+        <div class="hero-meta"><span class="hero-dates"><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg> Nov 21 – Dec 20</span><span class="hero-count" id="hero-count" hidden></span></div>
       </div>
-      <div class="hero-copy"><p class="eyebrow"><span></span> THE 2026 JOURNEY</p><h1 id="page-title">Follow the Holiday Train</h1><p>Explore the whole Canadian route and plan your stop.</p></div>
-      <div class="hero-dates"><svg class="svg-icon"><use href="#i-calendar"/></svg><div><strong>Nov 21 – Dec 20</strong><small>CANADA ITINERARY</small></div></div>
     </section>
     <section class="workspace" aria-label="Interactive route atlas">
       <section class="map-card" id="map-card" aria-label="Holiday Train map">
         <header class="atlas-toolbar" id="map-tools" tabindex="-1">
-          <h2 id="map-heading" class="map-title">Rail route</h2>
+          <div class="map-heading-group"><p class="kicker">THE ATLAS</p><h2 id="map-heading" class="map-title">Rail route</h2></div>
           <div class="atlas-views" role="group" aria-label="Map view">
             <button type="button" id="view-route" aria-pressed="true"><svg class="svg-icon" aria-hidden="true"><use href="#i-map"/></svg>Route</button>
             <button type="button" id="view-tracking" aria-pressed="false" aria-controls="tracking"><svg class="svg-icon" aria-hidden="true"><use href="#i-train"/></svg>Track train</button>
@@ -105,7 +99,7 @@
       </section>
       <aside class="panel" id="stops-panel" aria-labelledby="stops-title">
         <div class="panel-top">
-          <div class="panel-title"><div><p class="kicker">THE ITINERARY</p><h2 id="stops-title">Find a stop</h2></div><span class="badge" id="total">2026</span></div>
+          <div class="panel-title"><div><p class="kicker">CANADIAN ITINERARY</p><h2 id="stops-title">Find a stop</h2></div><span class="badge" id="total">2026</span></div>
           <label class="search"><svg class="svg-icon"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Search town or performer" aria-label="Search town or performer"></label>
           <div class="filters">
             <label class="select"><span class="sr-only">Region</span><select id="region"><option value="">All regions</option></select></label>
@@ -124,7 +118,7 @@
     </nav>
     <dialog id="details" class="detail-card stop-dialog" aria-labelledby="detail-title"></dialog>
     <section class="notes" id="sources" aria-label="Sources and event information">
-      <div><p class="kicker">ABOUT THIS MAP</p><h2>Know before you go</h2><p>The line follows CPKC’s published alignment for the Canadian itinerary, including its U.S. stops. Track train shows CPKC’s event confirmations and the next scheduled show. It doesn’t have the train’s live GPS.</p></div>
+      <div><p class="kicker">THE FIELD GUIDE</p><h2>Know before you go</h2><p>The line follows CPKC’s published alignment for the Canadian itinerary, including its U.S. stops. Track train shows CPKC’s event confirmations and the next scheduled show. It doesn’t have the train’s live GPS.</p></div>
       <div><p class="kicker">OFFICIAL INFORMATION</p><p>Show times are local and can change. Events are generally free. Check local access rules and stay in designated viewing areas, well clear of the tracks.</p><div class="links"><a href="https://gis.cpkcr.com/arcgis/rest/directories/arcgisoutput/HolidayTrain/Canada_Holiday_Train_Route.pdf">Schedule PDF</a><a href="https://gis.cpkcr.com/holidaytrain/">Official CPKC viewer</a><a href="https://gis.cpkcr.com/arcgis/rest/services/HolidayTrain/CPKC_Holiday_Train_Route/MapServer/1">Route data</a><a href="https://www.openstreetmap.org/fixthemap">Report a basemap issue</a></div></div>
     </section>
     <noscript><p class="notice">Interactive controls require JavaScript. <a href="https://gis.cpkcr.com/arcgis/rest/directories/arcgisoutput/HolidayTrain/Canada_Holiday_Train_Route.pdf">Read the official schedule PDF</a>.</p></noscript>

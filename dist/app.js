@@ -768,6 +768,8 @@ startMap();
 getJson("stops.json").then(items=>{
   stops=items.map(AtlasState.searchable);
   saved=AtlasState.readSaved(storage,savedKey,new Set(stops.map(s=>s.id)));
+  $("hero-count").textContent=stops.length+" scheduled stops";
+  $("hero-count").hidden=false;
   mountInteractions();
   createMarkers();
   render();

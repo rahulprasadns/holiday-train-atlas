@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 250" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="50" y1="12" x2="710" y2="198" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#132b2b"/>
+      <stop offset="1" stop-color="#214846"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="402" y1="89" x2="428" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#496a63"/>
+      <stop offset="1" stop-color="#264943"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="475" y1="164" x2="475" y2="222" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a94a4e"/>
+      <stop offset="1" stop-color="#662b35"/>
+    </linearGradient>
+    <radialGradient id="moonlight">
+      <stop stop-color="#ead2a0" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ead2a0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="engraving" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 2 2-1m1 8 4-4m1 8 4-4" stroke="#c9d8c6" stroke-width=".5" stroke-opacity=".14"/>
+    </pattern>
+    <g id="fir">
+      <path d="M0 0 8 14H4l7 10H6l7 8H2v6h-4v-6h-11l7-8h-5l7-10h-4Z"/>
+      <path d="M0 7 5 16H3l5 8M-8 31l4-5m5 5v6" fill="none" stroke="#b8cabe" stroke-opacity=".22" stroke-width=".7"/>
+    </g>
+    <g id="wheel">
+      <circle r="6.2" fill="#152928" stroke="#577068" stroke-width="1.2"/>
+      <circle r="2.1" fill="#74837a"/>
+    </g>
+    <g id="coach">
+      <rect x="1" y="3" width="86" height="23" rx="3" fill="#71313a" stroke="#b97f68" stroke-width=".8"/>
+      <path d="M0 7h88M1 22h86" stroke="#daaf79" stroke-opacity=".75"/>
+      <path d="M4 2h81" stroke="#a6a89c" stroke-opacity=".65" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M7 12h9v6H7zm15 0h9v6h-9zm15 0h9v6h-9zm15 0h9v6h-9zm15 0h9v6h-9z" fill="#e8b978"/>
+      <path d="M1 27h87m-1 0h5" stroke="#122a29" stroke-width="2.8"/>
+      <use href="#wheel" x="15" y="29"/>
+      <use href="#wheel" x="74" y="29"/>
+      <path d="M7 8h.1m10 0h.1m11 0h.1m11 0h.1m11 0h.1m11 0h.1m11 0h.1m11 0h.1" stroke="#f9d6a0" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h756v250H0z"/>
+  <circle cx="580" cy="59" r="88" fill="url(#moonlight)"/>
+  <circle cx="580" cy="59" r="29" fill="#dcc397" opacity=".79"/>
+  <circle cx="580" cy="59" r="36" stroke="#e1cba7" stroke-opacity=".24"/>
+  <g stroke="#ead1a5" stroke-opacity=".74" stroke-linecap="round">
+    <path d="M322 44v10m-5-5h10M460 20v8m-4-4h8m196 12v14m-7-7h14m-212 82v7m-3.5-3.5h7m229-61v8m-4-4h8"/>
+    <path d="M370 29h.1m34 36h.1m-120-8h.1m269-33h.1m67 73h.1m85-74h.1m19 63h.1m-57 26h.1m-141-85h.1m-12 91h.1" stroke-width="2"/>
+  </g>
+  <path d="M152 194 254 129l42 20 91-87 43 49 36-24 64 60 34-23 63 33 48-41 81 30v104H152z" fill="#2e524e"/>
+  <path d="m232 174 45-22 28 10 107-111 34 45 31-17 93 74 32-19 36 14 42-39 76 48v82H232z" fill="url(#ridge)"/>
+  <path d="m304 161 108-110 33 45-17-8-11 14-14-20-12 25-14-8-39 47m109-49 30-18 60 49-26-9-9 7-21-23-11 7-8-10m173 51 45-42 41 27-23-7-14 10-9-11-18 11" stroke="#b7cdba" stroke-opacity=".53" stroke-width="1.1"/>
+  <path d="m233 180 46-27 31 11 102-112 33 44 32-17 93 74 33-18 38 15 38-40 77 47v51H233z" fill="url(#engraving)"/>
+  <path d="M104 226c81-16 155-34 250-41 52-4 123-12 195-10 88 3 152 13 207 6v69H104z" fill="#28433d"/>
+  <path d="M151 228c96-14 148-20 231-21 118-3 239 5 374-6v49H151z" fill="#304e44"/>
+  <g fill="#1b3734">
+    <use href="#fir" transform="translate(356 151) scale(.83)"/>
+    <use href="#fir" transform="translate(376 158) scale(.62)"/>
+    <use href="#fir" transform="translate(392 158) scale(.73)"/>
+    <use href="#fir" transform="translate(444 158) scale(.6)"/>
+    <use href="#fir" transform="translate(465 144) scale(1)"/>
+    <use href="#fir" transform="translate(506 142) scale(.86)"/>
+    <use href="#fir" transform="translate(524 150) scale(.72)"/>
+    <use href="#fir" transform="translate(693 140) scale(1.12)"/>
+    <use href="#fir" transform="translate(715 150) scale(.8)"/>
+    <use href="#fir" transform="translate(735 120) scale(1.6)"/>
+  </g>
+  <path d="M207 234q229-27 549 2m-550 4q224-27 550 2" stroke="#b7b9a0" stroke-opacity=".65" stroke-width="1.3"/>
+  <path d="M319 225l-4 8m28-10-4 9m29-11-2 9m30-11-3 9m30-10-1 9m29-9 1 9m29-9 1 10m28-8 3 9m27-9 3 10m27-8 3 9m27-8 4 9m26-7 5 9m27-7 4 8m26-7 5 9m26-7 5 9" stroke="#142e2c" stroke-width="2.3" stroke-linecap="round"/>
+  <g transform="translate(355 192)"><use href="#coach"/></g>
+  <g transform="translate(449 192)"><use href="#coach"/></g>
+  <g transform="translate(544 185)">
+    <path d="M0 8h27l5-8h29l5 8h20q18 0 24 10v15H0z" fill="url(#engine)" stroke="#c58e71" stroke-width="1"/>
+    <path d="M0 14h108M1 28h108" stroke="#e8b67e" stroke-opacity=".76"/>
+    <path d="M35 6h12v10H35zm16 0h11v10H51z" fill="#f5d49a"/>
+    <path d="M74 19h21m-21 3h23m-89-9h11" stroke="#c98b6c" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M0 33h112" stroke="#143331" stroke-width="3"/>
+    <use href="#wheel" x="16" y="35"/>
+    <use href="#wheel" x="38" y="35"/>
+    <use href="#wheel" x="79" y="35"/>
+    <use href="#wheel" x="100" y="35"/>
+    <path d="M7 13h.1m11 0h.1m11 0h.1m39 0h.1m10 0h.1m10 0h.1m10 0h.1" stroke="#ffe0a8" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="109" cy="19" r="3.6" fill="#ffe8ad"/>
+    <path d="m112 17 68-8v23l-68-10z" fill="#f1cc81" opacity=".095"/>
+  </g>
+  <path d="M0 249v-7c169-6 218-9 310-12m363 11 83 6" stroke="#c2cec0" stroke-opacity=".28" stroke-width="1"/>
+</svg>
