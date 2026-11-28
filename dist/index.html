@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#142f2f">
+  <meta id="theme-color" name="theme-color" content="#142f2f">
   <meta name="description" content="Explore the 2026 Canadian Holiday Train route and find concerts, local times and viewing locations on an interactive rail map.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="track-map.css?v=8">
   <script defer src="leaflet.js"></script>
   <script defer src="atlas-state.js?v=6"></script>
-  <script defer src="tracker-state.js?v=6"></script>
+  <script defer src="tracker-state.js?v=8"></script>
   <script defer src="stop-actions.js?v=6"></script>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="app.js?v=8"></script>
   <title>Holiday Train Atlas · Canadian Route 2026</title>
 </head>
 <body>
@@ -31,6 +32,8 @@
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4z"/></symbol>
     <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7m7-7a5 5 0 0 1 0 7M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <a class="skip-link" href="#map-tools">Skip to map</a>
@@ -51,7 +54,7 @@
     <section class="workspace" aria-label="Interactive route atlas">
       <section class="map-card" id="map-card" aria-label="Holiday Train map">
         <header class="atlas-toolbar" id="map-tools" tabindex="-1">
-          <div class="map-heading-group"><p class="kicker">THE ATLAS</p><h2 id="map-heading" class="map-title">Rail route</h2></div>
+          <div class="map-heading-group"><p class="kicker" id="map-kicker">THE ATLAS</p><h2 id="map-heading" class="map-title">Rail route</h2></div>
           <div class="atlas-views" role="group" aria-label="Map view">
             <button type="button" id="view-route" aria-pressed="true"><svg class="svg-icon" aria-hidden="true"><use href="#i-map"/></svg>Route</button>
             <button type="button" id="view-tracking" aria-pressed="false" aria-controls="tracking"><svg class="svg-icon" aria-hidden="true"><use href="#i-train"/></svg>Track train</button>
@@ -60,43 +63,59 @@
             <svg class="svg-icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Expand map</span>
           </button>
         </header>
-        <div class="tracking-panel" id="tracking" hidden>
+        <div class="map-message" id="map-message" hidden><span id="map-feedback" role="status"></span>
+          <button type="button" class="text-button" id="location-search" hidden>Find a stop</button>
+        </div>
+        <p class="map-message layer-message" id="map-layer-status" role="status" hidden></p>
+        <div class="map-stage">
+          <div class="tracking-hud" id="tracking-hud" hidden><svg class="svg-icon" aria-hidden="true"><use href="#i-signal"/></svg><span id="tracking-map-signal">Checking CPKC</span></div>
+          <div id="map" aria-label="Map of the Holiday Train rail route and scheduled stops"></div>
+          <div class="map-actions" role="group" aria-label="Map controls">
+            <button class="outline" id="overview"><svg class="svg-icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Full route</span></button>
+            <button class="outline track-focus" id="fit-tracking" type="button" disabled hidden><svg class="svg-icon" aria-hidden="true"><use href="#i-focus"/></svg><span>Focus on stops</span></button>
+            <button class="outline" id="near" title="Find the closest scheduled shows"><svg class="svg-icon" aria-hidden="true"><use href="#i-target"/></svg><span>Near me</span></button>
+          </div>
+          <button type="button" class="outline gesture-toggle" id="gesture-toggle" aria-pressed="false" hidden>Pan map</button>
+        </div>
+        <div class="map-legend" id="route-legend"><span><i class="line-key"></i> CPKC rail route</span><span><i class="stop-key"></i> Scheduled show</span><span class="cluster-legend" id="cluster-legend" hidden>Tap a number to see nearby stops</span></div>
+        <div class="map-legend tracking-legend" id="tracking-legend" hidden>
+          <span><i class="line-key"></i> Rail route</span><span><i class="signal-key complete"></i> Confirmed</span><span><i class="signal-key next"></i> Next show</span><span class="gps-note"><svg class="svg-icon" aria-hidden="true"><use href="#i-info"/></svg> No live GPS</span>
+        </div>
+      </section>
+      <aside class="tracking-board" id="tracking" aria-labelledby="tracking-title" hidden>
+        <div class="board-top">
+          <p class="board-kicker"><svg class="svg-icon" aria-hidden="true"><use href="#i-signal"/></svg> CPKC SHOW UPDATES</p>
+          <h2 id="tracking-title">Tour progress</h2>
           <div class="tracking-header">
             <p class="tracking-summary" id="tracking-summary" role="status" data-state="checking">
               <strong id="tracking-label">Checking CPKC…</strong>
               <time id="tracking-updated" hidden></time><span id="tracking-notice" hidden></span>
             </p>
             <button class="refresh-status" type="button" id="refresh-tracking" aria-label="Refresh CPKC show status" title="Refresh CPKC show status">
-              <svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6M20 5v6h-6"/></svg><span>Refresh</span>
+              <svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6M20 5v6h-6"/></svg>
             </button>
           </div>
           <progress class="tracking-progress" id="tracking-progress" aria-label="Shows marked complete by CPKC" max="100" value="0" hidden></progress>
-          <div class="tracking-stops">
-            <button type="button" id="last-stop" class="tracking-stop complete" disabled>
-              <small><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Last confirmed</small>
-              <strong>Checking…</strong><time></time>
-            </button>
-            <button type="button" id="next-stop" class="tracking-stop next" disabled>
-              <small><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="next-stop-label">Up next</span></small>
-              <strong>Checking…</strong><time></time>
-            </button>
-          </div>
         </div>
-        <div class="map-message" id="map-message" hidden><span id="map-feedback" role="status"></span>
-          <button type="button" class="text-button" id="location-search" hidden>Find a stop</button>
+        <div class="tracking-stops">
+          <button type="button" id="next-stop" class="tracking-stop next" disabled>
+            <small><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="next-stop-label">Up next</span></small>
+            <strong>Checking…</strong><time></time>
+          </button>
+          <button type="button" id="last-stop" class="tracking-stop complete" disabled>
+            <small><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Last confirmed</small>
+            <strong>Checking…</strong><time></time>
+          </button>
         </div>
-        <p class="map-message layer-message" id="map-layer-status" role="status" hidden></p>
-        <div class="map-stage">
-          <div id="map" aria-label="Map of the Holiday Train rail route and scheduled stops"></div>
-          <div class="map-actions" role="group" aria-label="Map controls">
-            <button class="outline" id="overview"><svg class="svg-icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Full route</span></button>
-            <button class="outline" id="near" title="Find the closest scheduled shows"><svg class="svg-icon" aria-hidden="true"><use href="#i-target"/></svg><span>Near me</span></button>
-          </div>
-          <button type="button" class="outline gesture-toggle" id="gesture-toggle" aria-pressed="false" hidden>Pan map</button>
+        <section class="board-upcoming" aria-labelledby="board-upcoming-title">
+          <header><h3 id="board-upcoming-title">Further down the line</h3><span>Local times</span></header>
+          <ol id="tracking-upcoming"></ol>
+        </section>
+        <div class="board-footer">
+          <p>Confirmed means CPKC marked the show complete. The pins mark venues, not the train’s live location.</p>
+          <button id="tracking-all-stops" class="board-link" type="button">Browse all stops</button>
         </div>
-        <div class="map-legend" id="route-legend"><span><i class="line-key"></i> CPKC rail route</span><span><i class="stop-key"></i> Scheduled show</span><span class="cluster-legend" id="cluster-legend" hidden>Tap a number to see nearby stops</span></div>
-        <div class="map-legend tracking-legend" id="tracking-legend" hidden><span><i class="line-key"></i> Rail route</span><span class="gps-note"><svg class="svg-icon" aria-hidden="true"><use href="#i-info"/></svg> Show updates · No live GPS</span><button type="button" class="text-button" id="fit-tracking" disabled>Fit tracked stops</button></div>
-      </section>
+      </aside>
       <aside class="panel" id="stops-panel" aria-labelledby="stops-title">
         <div class="panel-top">
           <div class="panel-title"><div><p class="kicker">CANADIAN ITINERARY</p><h2 id="stops-title">Find a stop</h2></div><span class="badge" id="total">2026</span></div>

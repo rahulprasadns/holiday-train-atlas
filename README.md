@@ -28,7 +28,9 @@ wide screens and a persistent map, tracking, and stops navigation on phones.
 The winter banner is an original SVG illustration. Fraunces is bundled locally
 under the SIL Open Font License in dist/fonts/fraunces-OFL.txt.
 
-Track train is a mode on the main atlas map. While visible, the site checks
+Track train is a dedicated night map with its own route palette, travel markers,
+and an interactive station board. The planner remains a separate view in the
+same atlas. While tracking is visible, the site checks
 the public CPKC stop feed every minute for shows marked complete. The map
 highlights the most recent scheduled show marked complete and the next
 scheduled show. These are venue pins, not GPS or estimates of train location.

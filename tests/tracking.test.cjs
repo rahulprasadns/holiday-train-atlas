@@ -25,6 +25,14 @@ test("does not report a completed show from the schedule alone",()=>{
   assert.equal(state.next.id,"dorion");
   assert.equal(source.summarize(stops,null,Date.parse("2026-12-22T00:00:00Z")).next,null);
 });
+test("station board lists future shows chronologically without confirmed or current shows",()=>{
+  const updates={matched:stops.length,complete:new Set(["finch"])};
+  const time=Date.parse("2026-11-28T16:40:00Z");
+  const state=source.summarize([...stops].reverse(),updates,time);
+  assert.equal(state.current.id,"dorion");
+  assert.deepEqual(state.upcoming.slice(0,3).map(s=>s.id),["merrickville","smiths-falls","perth"]);
+  assert.equal(state.next,state.upcoming[0]);
+});
 test("rejects the upstream error and empty response",()=>{
   assert.throws(()=>source.interpret({error:{code:403}},stops));
   assert.throws(()=>source.interpret({features:[]},stops));

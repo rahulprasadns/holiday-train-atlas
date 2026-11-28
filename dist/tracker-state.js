@@ -33,8 +33,9 @@ const AtlasTracking = (() => {
     const ordered=[...stops].sort((a,b)=>utc(a,a.start)-utc(b,b.start));
     const last=[...ordered].reverse().find(s=>done.has(s.id)&&utc(s,s.start)<=now)||null;
     const current=ordered.find(s=>!done.has(s.id)&&utc(s,s.start)<=now&&utc(s,s.end)>=now)||null;
-    const next=ordered.find(s=>!done.has(s.id)&&utc(s,s.start)>now)||null;
-    return {last,current,next,count:done.size,total:updates?.matched||stops.length};
+    const upcoming=ordered.filter(s=>!done.has(s.id)&&utc(s,s.start)>now);
+    const next=upcoming[0]||null;
+    return {last,current,next,upcoming,count:done.size,total:updates?.matched||stops.length};
   }
   async function request(stops) {
     const timeout=new AbortController();
