@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta id="theme-color" name="theme-color" content="#142f2f">
+  <meta name="theme-color" content="#142f2f">
   <meta name="description" content="Explore the 2026 Canadian Holiday Train route and find concerts, local times and viewing locations on an interactive rail map.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=9">
-  <link rel="stylesheet" href="track-map.css?v=9">
-  <link rel="stylesheet" href="simple.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="track-map.css?v=10">
+  <link rel="stylesheet" href="simple.css?v=10">
   <script defer src="leaflet.js"></script>
   <script defer src="atlas-state.js?v=9"></script>
   <script defer src="tracker-state.js?v=8"></script>
   <script defer src="stop-actions.js?v=6"></script>
-  <script defer src="app.js?v=9"></script>
+  <script defer src="app.js?v=10"></script>
   <title>Holiday Train Atlas · Canadian Route 2026</title>
 </head>
 <body>
@@ -68,7 +68,7 @@
           <span><i class="line-key"></i> Rail route</span><span><i class="signal-key complete"></i> Confirmed</span><span><i class="signal-key next"></i> <span id="tracking-legend-next">Next show</span></span>
         </div>
       </section>
-      <aside class="tracking-board" id="tracking" aria-labelledby="tracking-title" hidden>
+      <aside class="panel tracking-board" id="tracking" aria-labelledby="tracking-title" hidden>
         <h2 class="sr-only" id="tracking-title">Track train</h2>
         <button type="button" id="next-stop" class="tracking-stop next" disabled>
           <small><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="next-stop-label">Next show</span></small>

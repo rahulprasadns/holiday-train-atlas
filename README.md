@@ -30,8 +30,8 @@ show first, with the full station board and feed status under Tracking details.
 Fraunces is bundled locally under the SIL Open Font License in
 dist/fonts/fraunces-OFL.txt.
 
-Track train is a dedicated night map with its own route palette, travel markers,
-and an interactive station board. The planner remains a separate view in the
+Track train uses the same atlas theme and rail styling as the route planner,
+with status markers and an interactive station board. The planner remains a separate view in the
 same atlas. While tracking is visible, the site checks
 the public CPKC stop feed every minute for shows marked complete. The map
 highlights the most recent scheduled show marked complete and the next

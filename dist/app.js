@@ -32,7 +32,7 @@ const savedKey="holiday-train-atlas.saved-stops.v1";
 let storage;
 try{storage=window.localStorage;}catch{}
 let saved=new Set(), savedOnly=false, showAllStops=false, expanded=false, mapDrag=false, mobileArea="route";
-let map, points, clusters, rail, allBounds, lettering, hereMarker, backupMap;
+let map, points, clusters, allBounds, lettering, hereMarker;
 let stops = [], shown = [], selected = null;
 let nearest=null, locationRequest=0, mapMarkerKey="", detailOpener=null;
 let baseFallback=false, railUnavailable=false;
@@ -116,13 +116,16 @@ function startMap() {
   syncGestures();
   L.control.scale({position:"bottomleft",imperial:false}).addTo(map);
   map.attributionControl.setPrefix(false);
+  const palette=getComputedStyle(document.documentElement);
+  const mapColor=name=>palette.getPropertyValue(name).trim();
   map.createPane("backup");
   map.getPane("backup").style.zIndex=190;
   map.getPane("backup").style.pointerEvents="none";
-  const backup=getJson("basemap.json").then(fc=>{
-    backupMap=L.geoJSON(fc,{pane:"backup",interactive:false}).addTo(map);
-    styleRailMap();
-  }).catch(()=>{});
+  const backup=getJson("basemap.json").then(fc=>L.geoJSON(fc,{
+    pane:"backup",interactive:false,style:{
+      fillColor:mapColor("--map-land"),fillOpacity:1,color:mapColor("--map-border"),weight:1
+    }
+  }).addTo(map)).catch(()=>{});
   const attribution='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>';
   const tiles=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
     maxNativeZoom:19,maxZoom:19,attribution,referrerPolicy:"strict-origin-when-cross-origin",keepBuffer:2
@@ -143,7 +146,6 @@ function startMap() {
   const routePane = map.createPane("route");
   routePane.style.zIndex=450;
   const renderer=L.canvas({pane:"route",padding:.35});
-  rail=L.layerGroup().addTo(map);
   points=L.layerGroup().addTo(map);
   clusters=L.layerGroup().addTo(map);
   const labelPane=map.createPane("cityLabels");
@@ -156,10 +158,8 @@ function startMap() {
   getJson("route.json").then(encoded=>{
     const paths=encoded.map(decode);
     const lineOptions={pane:"route",renderer,smoothFactor:.14,interactive:false};
-    for(let i=0;i<2;i++)L.polyline(paths,lineOptions).addTo(rail);
-    const line=rail.getLayers()[0];
-    styleRailMap();
-    allBounds=line.getBounds();
+    L.polyline(paths,{...lineOptions,color:mapColor("--rail-halo"),weight:6,opacity:.95}).addTo(map);
+    allBounds=L.polyline(paths,{...lineOptions,color:mapColor("--rail"),weight:3.45,opacity:.94}).addTo(map).getBounds();
     if (!selected && (track.active||!hasFilters()) && !track.trackingArea) fitAll();
   }).catch(()=>{
     railUnavailable=true;
@@ -173,13 +173,6 @@ function startMap() {
       map.setZoomAround(map.mouseEventToContainerPoint(e),map.getZoom()+(e.deltaY<0?.5:-.5));
     }
   },{passive:false});
-}
-function styleRailMap() {
-  backupMap?.setStyle(track.active?{fillColor:"#203748",fillOpacity:1,color:"#3c576b",opacity:1,weight:1}:
-    {fillColor:"#f2f0e5",fillOpacity:1,color:"#aebcb9",opacity:1,weight:1});
-  const styles=track.active?[{color:"#184b62",weight:8,opacity:.87},{color:"#59e9ff",weight:2.8,opacity:1}]:
-    [{color:"#fff9f3",weight:6,opacity:.95},{color:"#a4293b",weight:3.45,opacity:.94}];
-  rail?.getLayers().forEach((layer,i)=>layer.setStyle(styles[i]));
 }
 function fitAll() {
   if(!map)return;
@@ -695,7 +688,6 @@ function setTrackingView(active,writeURL=true) {
   $("map-heading").textContent=active?"Tracking map":"Route map";
   $("map").setAttribute("aria-label",active?"Tracking map of CPKC show venues and official rail route":"Map of the Holiday Train rail route and scheduled stops");
   $("map-card").setAttribute("aria-label",active?"Holiday Train tracking map":"Holiday Train map");
-  $("theme-color")?.setAttribute("content",active?"#111e2c":"#142f2f");
   if(mobileArea!=="stops"||active)setMobileArea(active?"tracking":"route");
   if(writeURL) {
     const url=new URL(location.href);
@@ -704,7 +696,6 @@ function setTrackingView(active,writeURL=true) {
   }
   map?.closePopup();
   if(changed)nearStatus("");
-  styleRailMap();
   drawTracking();
   updateOverviewLabels();
   requestAnimationFrame(()=>{
