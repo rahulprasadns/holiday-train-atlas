@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#142f2f">
-  <meta name="description" content="Explore the 2026 Canadian Holiday Train route and find concerts, local times and viewing locations on an interactive rail map.">
+  <meta name="description" content="Explore the 2026 Canadian Holiday Train route, find your stop, and see CPKC show updates on one map.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="leaflet.css">
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="track-map.css?v=10">
-  <link rel="stylesheet" href="simple.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="track-map.css?v=11">
+  <link rel="stylesheet" href="simple.css?v=11">
   <script defer src="leaflet.js"></script>
   <script defer src="atlas-state.js?v=9"></script>
   <script defer src="tracker-state.js?v=8"></script>
   <script defer src="stop-actions.js?v=6"></script>
-  <script defer src="app.js?v=10"></script>
+  <script defer src="app.js?v=11"></script>
   <title>Holiday Train Atlas · Canadian Route 2026</title>
 </head>
 <body>
@@ -46,82 +46,80 @@
     <section class="workspace" aria-label="Interactive route atlas">
       <section class="map-card" id="map-card" aria-label="Holiday Train map">
         <header class="atlas-toolbar" id="map-tools" tabindex="-1">
-          <div class="map-heading-group"><h2 id="map-heading" class="map-title">Route map</h2></div>
-          <div class="atlas-views" role="group" aria-label="Map view">
-            <button type="button" id="view-route" aria-pressed="true"><svg class="svg-icon" aria-hidden="true"><use href="#i-map"/></svg>Route</button>
-            <button type="button" id="view-tracking" aria-pressed="false" aria-controls="tracking"><svg class="svg-icon" aria-hidden="true"><use href="#i-train"/></svg>Track train</button>
-          </div>
+          <div class="map-heading-group"><h2 id="map-heading" class="map-title">Route &amp; shows</h2></div>
           <button type="button" class="outline expand-map" id="expand-map" aria-label="Expand map" aria-expanded="false" aria-controls="map-card">
             <svg class="svg-icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Expand map</span>
           </button>
         </header>
         <p class="map-message layer-message" id="map-layer-status" role="status" hidden></p>
         <div class="map-stage">
-          <div id="map" aria-label="Map of the Holiday Train rail route and scheduled stops"></div>
+          <div id="map" aria-label="Map of the Holiday Train rail route, show stops, and CPKC confirmations"></div>
           <div class="map-actions" role="group" aria-label="Map controls">
             <button class="outline" id="overview"><svg class="svg-icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Full route</span></button>
           </div>
           <button type="button" class="outline gesture-toggle" id="gesture-toggle" aria-pressed="false" hidden>Pan map</button>
         </div>
-        <div class="map-legend" id="route-legend"><span><i class="line-key"></i> Rail route</span><span><i class="stop-key"></i> Show stop</span></div>
-        <div class="map-legend tracking-legend" id="tracking-legend" hidden>
-          <span><i class="line-key"></i> Rail route</span><span><i class="signal-key complete"></i> Confirmed</span><span><i class="signal-key next"></i> <span id="tracking-legend-next">Next show</span></span>
+        <div class="map-legend trip-legend">
+          <span><i class="line-key" aria-hidden="true"></i> Rail route</span>
+          <span><i class="stop-key" aria-hidden="true"></i> Stops</span>
+          <span><i class="signal-key complete" aria-hidden="true"></i> Confirmed</span>
+          <span><i class="signal-key next" aria-hidden="true"></i> <span id="tracking-legend-next">Next show</span></span>
         </div>
       </section>
-      <aside class="panel tracking-board" id="tracking" aria-labelledby="tracking-title" hidden>
-        <h2 class="sr-only" id="tracking-title">Track train</h2>
-        <button type="button" id="next-stop" class="tracking-stop next" disabled>
-          <small><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="next-stop-label">Next show</span></small>
-          <strong>Checking schedule…</strong><time></time>
-        </button>
-        <p id="tracking-note" class="tracking-note" role="status">CPKC show updates, not live GPS.</p>
-        <details class="fold tracking-more">
-          <summary>Tracking details</summary>
-          <div class="tracking-stops">
-            <button type="button" id="last-stop" class="tracking-stop complete" disabled>
-              <small><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Last confirmed show</small>
-              <strong>Checking…</strong><time></time>
-            </button>
+      <div class="atlas-sidebar">
+        <aside class="panel tracking-board" id="tracking" aria-labelledby="tracking-title">
+          <h2 class="sr-only" id="tracking-title">Tour updates</h2>
+          <button type="button" id="next-stop" class="tracking-stop next" disabled>
+            <small><svg class="svg-icon" aria-hidden="true"><use href="#i-calendar"/></svg><span id="next-stop-label">Next show</span></small>
+            <strong>Checking schedule…</strong><time></time>
+          </button>
+          <p id="tracking-note" class="tracking-note" role="status">CPKC show updates, not live GPS.</p>
+          <details class="fold tracking-more">
+            <summary>Tracking details</summary>
+            <div class="tracking-stops">
+              <button type="button" id="last-stop" class="tracking-stop complete" disabled>
+                <small><svg class="svg-icon" aria-hidden="true"><use href="#i-check"/></svg>Last confirmed show</small>
+                <strong>Checking…</strong><time></time>
+              </button>
+            </div>
+            <div class="tracking-header">
+              <p class="tracking-summary" id="tracking-summary" data-state="checking"><strong id="tracking-label">Checking CPKC…</strong><time id="tracking-updated" hidden></time></p>
+              <button class="refresh-status" type="button" id="refresh-tracking" aria-label="Refresh CPKC show status" title="Refresh CPKC show status">
+                <svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6M20 5v6h-6"/></svg>
+              </button>
+            </div>
+            <button type="button" class="outline tracking-recenter" id="fit-tracking" disabled>Focus map on these stops</button>
+            <section class="board-upcoming" aria-labelledby="board-upcoming-title">
+              <header><h3 id="board-upcoming-title">Later shows</h3><span>Local times</span></header>
+              <ol id="tracking-upcoming"></ol>
+            </section>
+          </details>
+        </aside>
+        <aside class="panel" id="stops-panel" aria-labelledby="stops-title">
+          <div class="panel-top">
+            <div class="panel-title"><h2 id="stops-title">Find a stop</h2></div>
+            <label class="search"><svg class="svg-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Town or performer" aria-label="Search town or performer"></label>
+            <div class="planner-options">
+              <details class="fold filter-fold" id="filter-options">
+                <summary>Filters</summary>
+                <div class="filters">
+                  <label class="select"><span class="sr-only">Region</span><select id="region"><option value="">All regions</option></select></label>
+                  <label class="select"><span class="sr-only">Date</span><select id="date"><option value="">All dates</option><option value="today">Today</option><option value="upcoming">Upcoming</option></select></label>
+                </div>
+              </details>
+              <button type="button" class="text-button" id="near">Near me</button>
+              <button type="button" class="text-button" id="saved-filter" aria-pressed="false">Saved</button>
+            </div>
+            <p class="near-note" id="near-note" role="status" hidden></p>
+            <div class="result-line"><span id="count" aria-live="polite">Loading schedule…</span><button type="button" id="clear" class="text-button" hidden>Clear filters</button></div>
           </div>
-          <div class="tracking-header">
-            <p class="tracking-summary" id="tracking-summary" data-state="checking"><strong id="tracking-label">Checking CPKC…</strong><time id="tracking-updated" hidden></time></p>
-            <button class="refresh-status" type="button" id="refresh-tracking" aria-label="Refresh CPKC show status" title="Refresh CPKC show status">
-              <svg class="svg-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.2 6M20 5v6h-6"/></svg>
-            </button>
-          </div>
-          <button type="button" class="outline tracking-recenter" id="fit-tracking" disabled>Focus map on these stops</button>
-          <section class="board-upcoming" aria-labelledby="board-upcoming-title">
-            <header><h3 id="board-upcoming-title">Later shows</h3><span>Local times</span></header>
-            <ol id="tracking-upcoming"></ol>
-          </section>
-          <button id="tracking-all-stops" class="board-link" type="button">Browse all stops</button>
-        </details>
-      </aside>
-      <aside class="panel" id="stops-panel" aria-labelledby="stops-title">
-        <div class="panel-top">
-          <div class="panel-title"><h2 id="stops-title">Find a stop</h2></div>
-          <label class="search"><svg class="svg-icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="Town or performer" aria-label="Search town or performer"></label>
-          <div class="planner-options">
-            <details class="fold filter-fold" id="filter-options">
-              <summary>Filters</summary>
-              <div class="filters">
-                <label class="select"><span class="sr-only">Region</span><select id="region"><option value="">All regions</option></select></label>
-                <label class="select"><span class="sr-only">Date</span><select id="date"><option value="">All dates</option><option value="today">Today</option><option value="upcoming">Upcoming</option></select></label>
-              </div>
-            </details>
-            <button type="button" class="text-button" id="near">Near me</button>
-            <button type="button" class="text-button" id="saved-filter" aria-pressed="false">Saved</button>
-          </div>
-          <p class="near-note" id="near-note" role="status" hidden></p>
-          <div class="result-line"><span id="count" aria-live="polite">Loading schedule…</span><button type="button" id="clear" class="text-button" hidden>Clear filters</button></div>
-        </div>
-        <div id="list" class="stop-list" role="region" aria-label="Scheduled stops" tabindex="0"></div>
-        <button type="button" class="all-stops text-button" id="all-stops" aria-controls="list" aria-expanded="false" hidden>Show all stops</button>
-      </aside>
+          <div id="list" class="stop-list" role="region" aria-label="Scheduled stops" tabindex="0"></div>
+          <button type="button" class="all-stops text-button" id="all-stops" aria-controls="list" aria-expanded="false" hidden>Show all stops</button>
+        </aside>
+      </div>
     </section>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Atlas views">
       <button type="button" id="mobile-route" aria-pressed="true"><svg class="svg-icon" aria-hidden="true"><use href="#i-map"/></svg>Map</button>
-      <button type="button" id="mobile-track" aria-pressed="false"><svg class="svg-icon" aria-hidden="true"><use href="#i-train"/></svg>Track train</button>
       <button type="button" id="mobile-stops" aria-pressed="false"><svg class="svg-icon" aria-hidden="true"><use href="#i-list"/></svg>Stops</button>
     </nav>
     <dialog id="details" class="detail-card stop-dialog" aria-labelledby="detail-title"></dialog>

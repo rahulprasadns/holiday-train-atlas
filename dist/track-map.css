@@ -23,14 +23,14 @@
   text-align: center;
 }
 .track-local .next .signal-caption { color: var(--next-text); }
-.tracking-legend .signal-key {
+.trip-legend .signal-key {
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--confirmed);
   flex: none;
 }
-.tracking-legend .signal-key.next { background: var(--next); }
+.trip-legend .signal-key.next { background: var(--next); }
 
 .tracking-board { padding: 12px; overflow: auto; }
 .tracking-board > .next { width: 100%; padding: 11px 12px; }
@@ -69,17 +69,6 @@
 .board-upcoming time { flex: none; text-align: end; font-variant-numeric: tabular-nums; }
 .board-upcoming time b { display: block; color: var(--ink); font-weight: 700; }
 .board-upcoming .board-empty { padding: 8px 0; color: var(--muted); font-size: .85rem; }
-.board-link {
-  min-height: 44px;
-  padding: 0;
-  color: var(--wine);
-  background: none;
-  border: 0;
-  font-size: .88rem;
-  font-weight: 740;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 @media (max-width: 720px) {
   .tracking-board { padding: 8px; overflow: visible; }
   .tracking-board > .next { padding: 8px 11px; }

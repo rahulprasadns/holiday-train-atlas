@@ -23,21 +23,18 @@ locally. Location is not sent to an application server.
 
 Serve dist with any static web server.
 
-The atlas opens on the route map. Desktop keeps a compact stop finder beside
-it. On phones there are separate Map, Track train, and Stops views. The planner
-starts with four shows and can expand the full list. Tracking shows the next
-show first, with the full station board and feed status under Tracking details.
-Fraunces is bundled locally under the SIL Open Font License in
+The atlas opens on one map with the full route, CPKC show confirmations,
+and the next scheduled stop. Desktop shows the stop finder beside the map.
+On phones, use Map for the route and show updates, or Stops for the searchable
+itinerary. The finder starts with four shows and can expand the full list.
+Fraunces is bundled under the SIL Open Font License in
 dist/fonts/fraunces-OFL.txt.
 
-Track train uses the same atlas theme and rail styling as the route planner,
-with status markers and an interactive station board. The planner remains a separate view in the
-same atlas. While tracking is visible, the site checks
-the public CPKC stop feed every minute for shows marked complete. The map
-highlights the most recent scheduled show marked complete and the next
-scheduled show. These are venue pins, not GPS or estimates of train location.
-The separate GPS service is not accessible to this site. The old live.html
-link forwards to the main map in tracking mode.
+The page checks the public CPKC stop feed every minute while visible.
+The map highlights the most recent show marked complete and the next scheduled
+show. These are venue pins, not GPS or estimates of train location.
+Tracking details has the last confirmation, later shows and a map focus control.
+The old live.html URL and tracking deep links open the same unified map.
 
 Stop actions use ordinary same-tab Maps links and calendar downloads. The calendar
 files in dist/calendar are generated from the official schedule and include

@@ -35,9 +35,9 @@ let saved=new Set(), savedOnly=false, showAllStops=false, expanded=false, mapDra
 let map, points, clusters, allBounds, lettering, hereMarker;
 let stops = [], shown = [], selected = null;
 let nearest=null, locationRequest=0, mapMarkerKey="", detailOpener=null;
-let baseFallback=false, railUnavailable=false;
-const track = {active:false, pending:false, data:null, checkedAt:0, failed:false,
-  last:null, next:null, timer:null, scheduledNow:false, zoomOnUpdate:false, trackingArea:false};
+let baseFallback=false, railUnavailable=false, manuallyPositioned=false;
+const track = {pending:false, data:null, checkedAt:0, failed:false,
+  last:null, next:null, timer:null, scheduledNow:false};
 const motion = () => reduceMotion.matches ? "auto" : "smooth";
 const stopMarkers = new Map();
 const refreshPeriod=60000;
@@ -153,20 +153,21 @@ function startMap() {
   labelPane.style.pointerEvents="none";
   lettering=L.layerGroup().addTo(map);
   map.on("zoomend",()=>{updateMarkers();updateOverviewLabels();});
-  map.on("dragstart",()=>{track.zoomOnUpdate=false;});
+  map.on("dragstart",()=>{manuallyPositioned=true;});
   if(window.ResizeObserver) new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($("map"));
   getJson("route.json").then(encoded=>{
     const paths=encoded.map(decode);
     const lineOptions={pane:"route",renderer,smoothFactor:.14,interactive:false};
     L.polyline(paths,{...lineOptions,color:mapColor("--rail-halo"),weight:6,opacity:.95}).addTo(map);
     allBounds=L.polyline(paths,{...lineOptions,color:mapColor("--rail"),weight:3.45,opacity:.94}).addTo(map).getBounds();
-    if (!selected && (track.active||!hasFilters()) && !track.trackingArea) fitAll();
+    if (!selected && !hasFilters() && !manuallyPositioned) fitAll();
   }).catch(()=>{
     railUnavailable=true;
     announceLayers();
   });
   $("map").addEventListener("wheel",(e)=>{
     if(!(e.ctrlKey||e.metaKey))return;
+    manuallyPositioned=true;
     e.preventDefault();
     if (!map._atlasWheel || performance.now()-map._atlasWheel>140){
       map._atlasWheel=performance.now();
@@ -178,7 +179,10 @@ function fitAll() {
   if(!map)return;
   map.closePopup();
   const bounds=allBounds || (stops.length ? L.latLngBounds(stops.map(s=>s.coordinates)) : null);
-  if(bounds?.isValid()) map.fitBounds(bounds,{padding:narrow.matches?[17,14]:[34,40],animate:false});
+  if(bounds?.isValid()){
+    manuallyPositioned=false;
+    map.fitBounds(bounds,{padding:narrow.matches?[17,14]:[34,40],animate:false});
+  }
 }
 function goTo(s) {
   if (!map) return;
@@ -203,7 +207,7 @@ function pinIcon(s,active=false) {
 function updateOverviewLabels() {
   if(!lettering)return;
   lettering.clearLayers();
-  if(map.getZoom()>5 || (!track.active&&hasFilters()) || selected)return;
+  if(map.getZoom()>5 || hasFilters() || selected)return;
   for(const s of stops){
     const label=overviewLabels[s.id];
     if(!label)continue;
@@ -238,12 +242,12 @@ function createMarkers() {
 }
 function updateMarkers() {
   if(!points || !clusters)return;
-  const singled=[selected,track.active?track.last:null,track.active?track.next:null].filter(Boolean);
+  const singled=[selected,track.last,track.next].filter(Boolean);
   const markerZoom=map.getZoom();
   const clustering=markerZoom<8;
-  const visible=track.active?stops:shown;
+  const visible=shown;
   $("map").classList.toggle("track-local",markerZoom>=7.25);
-  const signature=`${clustering?markerZoom:"individual"}|${track.active}|${visible.map(s=>s.id).join(",")}|${singled.map(s=>s.id).join(",")}`;
+  const signature=`${clustering?markerZoom:"individual"}|${visible.map(s=>s.id).join(",")}|${singled.map(s=>s.id).join(",")}`;
   if(signature===mapMarkerKey)return;
   mapMarkerKey=signature;
   const active=new Set(singled.map(s=>s.id));
@@ -265,7 +269,7 @@ function updateMarkers() {
       cluster.getElement()?.setAttribute("aria-label",label);
     });
     cluster.on("click",()=>{
-      track.zoomOnUpdate=false;
+      manuallyPositioned=true;
       map.closePopup();
       map.fitBounds(L.latLngBounds(group.records.map(s=>s.coordinates)),{
         paddingTopLeft:[30,62],paddingBottomRight:[30,32],maxZoom:11,animate:!reduceMotion.matches
@@ -332,7 +336,7 @@ function render(filtersChanged=false) {
     const km=nearest?.find(x=>x.s===s)?.km;
     const eventDay=dateFormat.format(dayAsDate(s.day));
     const secondary=nearest?`${eventDay} · ${km<1?"< 1":Math.round(km)} km`:inline?`${s.region} · ${eventDay}`:s.region;
-    const checked=track.active && track.data?.complete.has(s.id);
+    const checked=track.data?.complete.has(s.id);
     markup+=`<button type="button" class="stop-button" data-stop="${s.id}" aria-pressed="${selected===s}">
       <span class="stop-dot" aria-hidden="true">${icon(saved.has(s.id)?"save":"train")}</span>
       <span class="stop-copy"><strong>${html(s.town)}${saved.has(s.id)?'<span class="sr-only">, saved</span>':""}</strong><small>${html(secondary)}</small></span>
@@ -345,7 +349,7 @@ function render(filtersChanged=false) {
 }
 function updateListBadges(){
   for(const row of $("list").querySelectorAll("[data-stop]"))
-    row.querySelector(".list-status").hidden=!(track.active&&track.data?.complete.has(row.dataset.stop));
+    row.querySelector(".list-status").hidden=!track.data?.complete.has(row.dataset.stop);
 }
 function toggleSaved(s){
   const next=!saved.has(s.id);
@@ -380,7 +384,7 @@ function setMarkerActive(s,active) {
     const key=`${active}|${kind}|${track.scheduledNow}`;
     if(m._atlasStyle!==key){
       m._atlasStyle=key;
-      m.setIcon(pinIcon(s,active)).setZIndexOffset(active?1200:kind==="complete"||kind==="next"?1000:major.has(s.id)?150:0);
+      m.setIcon(pinIcon(s,active)).setZIndexOffset(active?1200:kind==="next"?1100:kind==="complete"?1000:major.has(s.id)?150:0);
     }
     configureMarker(m,s);
   }
@@ -557,17 +561,17 @@ function setMobileArea(area){
   const returning=mobileArea==="stops"&&area!=="stops"&&narrow.matches;
   mobileArea=area;
   document.body.classList.toggle("mobile-stops-mode",area==="stops");
-  for(const [id,value] of [["mobile-route","route"],["mobile-track","tracking"],["mobile-stops","stops"]])
+  for(const [id,value] of [["mobile-route","route"],["mobile-stops","stops"]])
     $(id).setAttribute("aria-pressed",String(area===value));
   if(returning){
     map?.invalidateSize({pan:false});
-    if(!track.active&&hasFilters()&&shown.length)requestAnimationFrame(()=>{
-      if(!track.active&&!selected&&mobileArea==="route")fitStops(shown);
+    if(hasFilters()&&shown.length)requestAnimationFrame(()=>{
+      if(!selected&&mobileArea==="route")fitStops(shown);
     });
   }
 }
 function showMap(focus=false) {
-  setMobileArea(track.active?"tracking":"route");
+  setMobileArea("route");
   if(!expanded){
     if(narrow.matches)window.scrollTo({top:0,behavior:"instant"});
     else $("map-tools").scrollIntoView({block:"start",behavior:motion()});
@@ -576,7 +580,6 @@ function showMap(focus=false) {
 }
 function showStops(focus=false) {
   if(expanded)setExpanded(false);
-  if(track.active)setTrackingView(false);
   setMobileArea("stops");
   if(narrow.matches)window.scrollTo({top:0,behavior:"instant"});
   else $("stops-panel").scrollIntoView({block:"start",behavior:motion()});
@@ -584,7 +587,7 @@ function showStops(focus=false) {
 }
 
 function trackingKind(s) {
-  if(!track.active || !s) return "";
+  if(!s) return "";
   return track.last?.id===s.id ? "complete" : track.next?.id===s.id ? "next" : track.data?.complete.has(s.id) ? "reported" : "";
 }
 function setTrackingCard(id,s,empty) {
@@ -605,12 +608,13 @@ function drawTracking() {
   for(const s of stops)setMarkerActive(s,selected===s);
   updateMarkers();
   updateListBadges();
-  if(!track.active)return;
   const label=track.failed?"Show updates unavailable":
     track.data?(total<stops.length?`${count} confirmed · ${total} stops checked`:`${count} of ${total} shows confirmed`):"Checking CPKC…";
   const summary=$("tracking-summary");
   summary.dataset.state=track.failed?"offline":track.data?"connected":"checking";
-  const status=track.failed?"CPKC updates unavailable. Showing the schedule.":"CPKC show updates, not live GPS.";
+  const status=track.failed?(track.data?"CPKC updates unavailable. Confirmations may be out of date.":
+    "CPKC updates unavailable. Showing the schedule."):
+    "CPKC show updates, not live GPS.";
   const modeNote=$("tracking-note");
   if(modeNote.textContent!==status)modeNote.textContent=status;
   if($("tracking-label").textContent!==label)$("tracking-label").textContent=label;
@@ -641,16 +645,16 @@ function fitTrackingArea(){
   map.closePopup();
   map.invalidateSize({pan:false});
   map.fitBounds(L.latLngBounds(locations.map(s=>s.coordinates)),{paddingTopLeft:[36,70],paddingBottomRight:[36,48],maxZoom:8.75,animate:false});
-  track.trackingArea=true;
+  manuallyPositioned=true;
 }
 function syncTrackingClock(){
   clearInterval(track.timer);
   track.timer=null;
-  if(!track.active||document.hidden)return;
+  if(document.hidden)return;
   track.timer=setInterval(refreshTracking,refreshPeriod);
 }
 async function refreshTracking() {
-  if(!track.active || track.pending || !stops.length || document.hidden)return;
+  if(track.pending || !stops.length || document.hidden)return;
   track.pending=true;
   $("refresh-tracking").setAttribute("aria-busy","true");
   $("refresh-tracking").disabled=true;
@@ -666,47 +670,7 @@ async function refreshTracking() {
     $("refresh-tracking").disabled=false;
     $("refresh-tracking").title=track.failed?"Retry CPKC show updates":"Refresh CPKC show status";
     drawTracking();
-    if(track.active&&track.zoomOnUpdate&&!selected)fitTrackingArea();
-    if(track.active&&!track.failed)track.zoomOnUpdate=false;
   }
-}
-function setTrackingView(active,writeURL=true) {
-  const changed=active!==track.active;
-  if(changed&&writeURL&&selected)deselect();
-  track.active=active;
-  if(changed){
-    track.zoomOnUpdate=active&&!selected;
-    track.trackingArea=false;
-  }
-  document.body.classList.toggle("tracking-mode",active);
-  $("view-route").setAttribute("aria-pressed",String(!active));
-  $("view-tracking").setAttribute("aria-pressed",String(active));
-  $("stops-panel").hidden=active;
-  $("tracking").hidden=!active;
-  $("tracking-legend").hidden=!active;
-  $("route-legend").hidden=active;
-  $("map-heading").textContent=active?"Tracking map":"Route map";
-  $("map").setAttribute("aria-label",active?"Tracking map of CPKC show venues and official rail route":"Map of the Holiday Train rail route and scheduled stops");
-  $("map-card").setAttribute("aria-label",active?"Holiday Train tracking map":"Holiday Train map");
-  if(mobileArea!=="stops"||active)setMobileArea(active?"tracking":"route");
-  if(writeURL) {
-    const url=new URL(location.href);
-    if(active)url.searchParams.set("view","tracking");else url.searchParams.delete("view");
-    history.replaceState(null,"",url);
-  }
-  map?.closePopup();
-  if(changed)nearStatus("");
-  drawTracking();
-  updateOverviewLabels();
-  requestAnimationFrame(()=>{
-    map?.invalidateSize({pan:false});
-    if(!changed||selected)return;
-    if(active){if(!track.pending&&track.zoomOnUpdate&&track.data)fitTrackingArea();}
-    else if(hasFilters()&&shown.length)fitStops(shown);
-    else fitAll();
-  });
-  syncTrackingClock();
-  if(active)refreshTracking();
 }
 function focusTrackingStop(s) {
   if(!s)return;
@@ -714,10 +678,11 @@ function focusTrackingStop(s) {
   selectStop(s,{focusMap:true,popup:true,scrollList:false});
 }
 function mountInteractions() {
-  $("view-route").onclick=()=>setTrackingView(false);
-  $("view-tracking").onclick=()=>setTrackingView(true);
-  $("mobile-route").onclick=()=>{setTrackingView(false);showMap();};
-  $("mobile-track").onclick=()=>{setTrackingView(true);showMap();};
+  $("mobile-route").onclick=()=>showMap();
+  document.querySelector(".skip-link").addEventListener("click",event=>{
+    event.preventDefault();
+    showMap(true);
+  });
   $("mobile-stops").onclick=()=>showStops();
   $("expand-map").onclick=()=>setExpanded(!expanded);
   $("gesture-toggle").onclick=()=>{mapDrag=!mapDrag;syncGestures();};
@@ -725,7 +690,6 @@ function mountInteractions() {
   $("fit-tracking").onclick=()=>{fitTrackingArea();if(narrow.matches)showMap();};
   $("last-stop").onclick=()=>focusTrackingStop(track.last);
   $("next-stop").onclick=()=>focusTrackingStop(track.next);
-  $("tracking-all-stops").onclick=()=>showStops(true);
   $("tracking-upcoming").addEventListener("click",event=>{
     const button=event.target.closest("[data-tracking-stop]");
     if(button)focusTrackingStop(stops.find(s=>s.id===button.dataset.trackingStop));
@@ -752,8 +716,9 @@ function mountInteractions() {
   });
   document.addEventListener("visibilitychange",()=>{
     syncTrackingClock();
-    if(!document.hidden&&track.active&&Date.now()-track.checkedAt>=refreshPeriod)refreshTracking();
-    else if(!document.hidden&&["today","upcoming"].includes($("date").value))render();
+    if(document.hidden)return;
+    if(Date.now()-track.checkedAt>=refreshPeriod)refreshTracking();
+    if(["today","upcoming"].includes($("date").value))render();
   });
   coarse.addEventListener("change",syncGestures);
   for(const [value,name] of regionOptions)$("region").add(new Option(name,value));
@@ -772,11 +737,7 @@ function mountInteractions() {
     if(!narrow.matches||mobileArea!=="stops")fitAll();
     $("search").focus({preventScroll:true});
   };
-  $("overview").onclick=()=>{
-    track.zoomOnUpdate=false;
-    track.trackingArea=false;
-    fitAll();
-  };
+  $("overview").onclick=fitAll;
   $("saved-filter").onclick=()=>{
     const enabled=!savedOnly;
     clearInputs();
@@ -808,21 +769,28 @@ getJson("stops.json").then(items=>{
   createMarkers();
   render();
   const url=new URL(location.href);
-  if(url.searchParams.get("view")==="tracking")setTrackingView(true,false);
+  if(url.searchParams.get("view")==="tracking"){
+    url.searchParams.delete("view");
+    history.replaceState(null,"",url);
+  }
   const linked=stops.find(s=>s.id===url.searchParams.get("stop"));
   if(linked){
     selectStop(linked,{focusMap:true,popup:true,scrollList:true});
     if(url.searchParams.get("details")==="1")openDetails(linked);
   }
   else fitAll();
+  drawTracking();
+  syncTrackingClock();
+  refreshTracking();
   narrow.addEventListener("change",()=>{
     syncGestures();
     mapMarkerKey="";
     updateMarkers();
-    if(!selected&&!hasFilters()&&!track.trackingArea)requestAnimationFrame(fitAll);
+    if(!selected&&!hasFilters()&&!manuallyPositioned)requestAnimationFrame(fitAll);
   });
 }).catch(err=>{
   console.error("Schedule loading",err);
   $("count").textContent="The schedule could not load.";
+  $("next-stop").querySelector("strong").textContent="Schedule unavailable";
   $("list").innerHTML='<p class="empty"><a href="https://gis.cpkcr.com/arcgis/rest/directories/arcgisoutput/HolidayTrain/Canada_Holiday_Train_Route.pdf">Open the official CPKC schedule PDF</a></p>';
 });

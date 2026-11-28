@@ -11,7 +11,21 @@
 .atlas-toolbar .map-title { font: 745 1.09rem/1.15 var(--sans); letter-spacing: -.035em; }
 .atlas-toolbar .expand-map, .map-actions .outline { box-shadow: none; }
 .map-legend { min-height: 37px; font-size: .76rem; }
-.panel { align-self: start; max-height: 100%; }
+/* The two companion panels share a column beside the single map. */
+.atlas-sidebar {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  gap: 11px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #b8cebe transparent;
+}
+.atlas-sidebar > .panel { flex: none; }
+#stops-panel .stop-list { max-height: clamp(215px, 38svh, 480px); }
 .panel-top { padding: 15px 13px 6px; }
 .panel h2 { font-size: 1.42rem; }
 .planner-options {
@@ -102,16 +116,18 @@
   .site-head .brand { font-size: .93rem; }
   #atlas { padding-bottom: 4px; }
   .workspace { margin-top: 2px; height: auto; }
-  .map-card .map-stage { height: clamp(275px, calc(100svh - 211px), 690px); }
-  .tracking-mode .map-card .map-stage { height: clamp(264px, calc(100svh - 378px), 560px); }
-  .map-card.expanded .map-stage, .tracking-mode .map-card.expanded .map-stage { height: auto; }
+  .map-card .map-stage { height: clamp(264px, calc(100svh - 384px), 560px); }
+  .map-card.expanded .map-stage { height: auto; }
   .atlas-toolbar { min-height: 52px; }
   .atlas-toolbar .expand-map { font-size: .77rem; }
   .map-legend { min-height: 35px; }
-  #stops-panel { grid-row: 1; }
+  .atlas-sidebar { grid-area: 2 / 1; overflow: visible; }
+  .mobile-stops-mode .atlas-sidebar { grid-row: 1; }
+  .mobile-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trip-legend { column-gap: 8px; }
   body:not(.mobile-stops-mode) #stops-panel { display: none; }
-  .mobile-stops-mode .map-card:not(.expanded) { display: none; }
-  .mobile-stops-mode .stop-list { max-height: none; overflow: visible; }
+  .mobile-stops-mode .map-card:not(.expanded), .mobile-stops-mode #tracking { display: none; }
+  .mobile-stops-mode #stops-panel .stop-list { max-height: none; overflow: visible; }
   .mobile-stops-mode .panel-top { padding: 13px 11px 6px; }
   .detail-more { margin-inline: 8px; }
 }
